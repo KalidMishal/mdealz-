@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id               String   @id @default(uuid())
+  email            String   @unique // Changed from username
+  password         String // Hashed
+  resetToken       String?
+  resetTokenExpiry DateTime?
+}
+
+model Product {
+  id            String   @id @default(uuid())
+  productNumber String   @unique
+  name          String
+  description   String
+  price         Decimal
+  stock         Int      @default(0)
+  image         String?
+  isFeatured    Boolean  @default(false)
+  
+  // Relation to Category
+  categoryId    String
+  category      Category @relation(fields: [categoryId], references: [id])
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  image     String?
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Offer {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  image       String?
+  validUntil  DateTime?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Subscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model OrderLog {
+  id            String   @id @default(uuid())
+  productName   String
+  productNumber String
+  customerName  String?
+  customerPhone String?
+  customerAddress String? // Added
+  customerEmail   String? // Added
+  message         String? // Added
+  status        String   @default("PENDING") // PENDING, COMPLETED (if confirmed)
+  source        String   @default("WHATSAPP") // WHATSAPP or WEB_FORM
+  createdAt     DateTime @default(now())
+}

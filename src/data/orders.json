@@ -1,0 +1,56 @@
+[
+  {
+    "id": "751323c4-3d52-4fa3-9689-c3b2dc9d6791",
+    "customerName": "Mishal Zuhrie",
+    "email": "mishalzuhrie@gmail.com",
+    "phone": "0715429975",
+    "address": "232/A  NAMBULUWA, PASYALA",
+    "total": 1200,
+    "status": "Pending",
+    "createdAt": "2026-02-11T12:09:17.025Z",
+    "items": [
+      {
+        "productId": "104",
+        "name": "Tempered Glass Protector",
+        "quantity": 1,
+        "price": 1200
+      }
+    ]
+  },
+  {
+    "id": "5fea372f-31f6-40d3-9de0-14bfc2e711cc",
+    "customerName": "Mishal Zuhrie",
+    "email": "mishalzuhrie@gmail.com",
+    "phone": "+94755365902",
+    "address": "232/A  NAMBULUWA, PASYALA",
+    "total": 1200,
+    "status": "Pending",
+    "createdAt": "2026-02-11T12:09:54.892Z",
+    "items": [
+      {
+        "productId": "bulk-order",
+        "name": "Bulk Order (1 items) - See details",
+        "quantity": 1,
+        "price": 1200
+      }
+    ]
+  },
+  {
+    "id": "33b43f44-c26b-4ca9-a690-d71ff75779e8",
+    "customerName": "Mishal Zuhrie",
+    "email": "mishalzuhrie@gmail.com",
+    "phone": "0715429975",
+    "address": "232/A  NAMBULUWA, PASYALA",
+    "total": 1200,
+    "status": "Pending",
+    "createdAt": "2026-02-13T04:12:25.266Z",
+    "items": [
+      {
+        "productId": "104",
+        "name": "Tempered Glass Protector",
+        "quantity": 1,
+        "price": 1200
+      }
+    ]
+  }
+]
